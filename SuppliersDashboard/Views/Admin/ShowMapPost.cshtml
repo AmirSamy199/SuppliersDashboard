@@ -12,6 +12,14 @@
 </div>
 
 
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/jquery.signalR-2.4.3.js"></script>
+
+<script src="https://caigoapi.enkima-eg.com/signalr/hubs"></script>
+
 <script>
 
     var map = L.map('map').setView([26.820553, 30.802498], 6); // Centered on Egypt with an appropriate zoom level
@@ -19,10 +27,13 @@
 
     $(function () {
         debugger
+
         var connection = $.connection.notificationHub;
         console.log("Connection ")
         console.log(connection)
-        $.connection.hub.url = "https://caigoapi.enkima-eg.com/signalr/hubs";
+        //  $.connection.hub.url = "https://caigoapi.enkima-eg.com/signalr/hubs";
+        $.connection.hub.url = "https://caigoapi.enkima-eg.com/signalr";
+
         $.connection.hub.start()
             .done(function () {
                 console.log("✅ الاتصال شغال!");
@@ -65,7 +76,7 @@ function areDatesEqual(d1, d2) {
 }
         // ✅ Must start the SignalR connection
         // تشغيل الاتصال
-      
+
 
         // For Add Vist Branch
 
