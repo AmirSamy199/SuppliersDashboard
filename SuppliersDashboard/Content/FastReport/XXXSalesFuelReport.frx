@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report ScriptLanguage="CSharp" ReportInfo.Created="02/28/2024 17:40:32" ReportInfo.Modified="05/15/2024 19:31:36" ReportInfo.CreatorVersion="2022.3.8.0">
   <Dictionary>
-	  <MsSqlDataConnection Name="Connection1"  ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection1"  ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table1" Alias="SalesName" DataType="System.Int32" Enabled="true" SelectCommand=" Select case when @id= 0 then N'كل المناديب' else( select  top 1 UserName from tblUsers where RecordId =  @id)End as UserName">
         <Column Name="UserName" DataType="System.String"/>
         <CommandParameter Name="id" DataType="8" Expression="[SalesId]" DefaultValue="0"/>
       </TableDataSource>
     </MsSqlDataConnection>
-	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table" Alias="data" DataType="System.Int32" Enabled="true" SelectCommand="&#13;&#10;&#13;&#10;select * from FuelReport_V &#13;&#10;where (USERID = @id or @id  = 0)&#13;&#10;and Date between @from and CONCAT(@to , ' 23:59:59')&#13;&#10;order by YEAR desc , MOnth desc , Day desc">
         <Column Name="USERID" DataType="System.Int32"/>
         <Column Name="Year" DataType="System.Int32"/>

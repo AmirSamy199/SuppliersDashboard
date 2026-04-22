@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report ScriptLanguage="CSharp" ReportInfo.Created="02/28/2024 17:40:32" ReportInfo.Modified="05/10/2025 10:12:02" ReportInfo.CreatorVersion="2023.1.8.0">
   <Dictionary>
-    <MsSqlDataConnection Name="Connection1" ConnectionString="rijcmlq7He6DF/vKQIkmGYjCvP9lXDimuSSWMvsIQPco53ycWAb/Oh4dnsgrIm6G2k6Zcw8b4l4e2TkIUjAqy8GpfvVKcSVRgV6+gX8YEnrSlS5faanbtviGEejyHX3/R3y3cVewCNi/5hrX8HlywM0y47qEIH7WwktZvA0ZRc3jlalginpl7DUxZ+L5hsBFV3gsvOih3CSoY15k5meUBAUbHVf83YJiWrnm5qoqGX7tRVhkqw=">
+    <MsSqlDataConnection Name="Connection1" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
       <TableDataSource Name="Table2" Alias="details" DataType="System.Int32" Enabled="true" SelectCommand="select * from bill_detiles_tbl where billno = @billno">
         <Column Name="Record_ID" DataType="System.Int32"/>
         <Column Name="SR_No" DataType="System.Int32"/>
@@ -23,7 +23,7 @@
         <CommandParameter Name="billno" DataType="8" Expression="[BillNumbers.BiLLNO]" DefaultValue="0"/>
       </TableDataSource>
     </MsSqlDataConnection>
-	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table1" Alias="SalesName" DataType="System.Int32" Enabled="true" SelectCommand=" Select case when @SalesId = 0 then N'كل المناديب' else( select  top 1 UserName from tblUsers where RecordId =@SalesId )End as UserName">
         <Column Name="UserName" DataType="System.String"/>
         <CommandParameter Name="SalesId" DataType="8" Expression="[SalesId]" DefaultValue="0"/>
@@ -33,7 +33,7 @@
         <CommandParameter Name="id" DataType="8" Expression="[AgentId]" DefaultValue="0"/>
       </TableDataSource>
     </MsSqlDataConnection>
-    <MsSqlDataConnection Name="Connection1" ConnectionString="rijcmlq7He6DF/vKQIkmGYjCvP9lXDimuSSWMvsIQPco53ycWAb/Oh4dnsgrIm6G2k6Zcw8b4l4e2TkIUjAqy8GpfvVKcSVRgV6+gX8YEnrSlS5faanbtviGEejyHX3/R3y3cVewCNi/5hrX8HlywM0y47qEIH7WwktZvA0ZRc3jlalginpl7DUxZ+L5hsBFV3gsvOih3CSoY15k5meUBAUbHVf87boqGjCEPly69J18Esjgd4=">
+    <MsSqlDataConnection Name="Connection1" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
       <TableDataSource Name="Table" Alias="BillNumbers" DataType="System.Int32" Enabled="true" SelectCommand="exec XXReport1SaleManBillsWithDetails @SalesId ,@DateFrom,@DateTo , @Search , @agentId">
         <Column Name="BiLLNO" DataType="System.Int32"/>
         <Column Name="Branch_id" DataType="System.Int32"/>

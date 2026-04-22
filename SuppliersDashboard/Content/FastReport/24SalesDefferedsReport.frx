@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report ScriptLanguage="CSharp" TextQuality="Regular" ReportInfo.Created="02/28/2024 17:40:32" ReportInfo.Modified="08/10/2024 13:09:53" ReportInfo.CreatorVersion="2022.3.8.0">
   <Dictionary>
-	  <MsSqlDataConnection Name="Connection1"  ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection1"  ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table" Alias="data" DataType="System.Int32" Enabled="true" SelectCommand="select  SalesId , SalesName , Sum(Remaining) Remaining , Sum(Laters) Laters from DefferdAndLaters_V &#13;&#10;where SalesId  in (&#13;&#10;select RecordId from TblUsers  where (RecordId = @id or @id = 0 ) &#13;&#10;&#13;&#10;)&#13;&#10;and ( SalesId in (select RecordId from tblUSers &#13;&#10;where Distributor_Group_ID in (select Record_Id from Distributor_Group_Tbl where agentId in (&#13;&#10;select recordId from agents_v where Baseroot = @agentId&#13;&#10;) ) ) or @agentId = 0 )&#13;&#10;group by SalesId , SalesName&#13;&#10;order by SalesId">
         <Column Name="SalesId" DataType="System.Int32"/>
         <Column Name="SalesName" DataType="System.String"/>
@@ -32,7 +32,7 @@
         <CommandParameter Name="@sales" DataType="8" Expression="[data.SalesId]" DefaultValue="0"/>
       </TableDataSource>
     </MsSqlDataConnection>
-	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table1" Alias="SalesName" DataType="System.Int32" Enabled="true" SelectCommand="if(@id=0)&#13;&#10;begin &#13;&#10;select N'كل المناديب' as UserName&#13;&#10;end &#13;&#10;else &#13;&#10;begin&#13;&#10;Select top 1  UserName UserName from tblUsers where RecordId = @id&#13;&#10;end">
         <Column Name="UserName" DataType="System.String"/>
         <CommandParameter Name="id" DataType="8" Expression="[BaseId]" DefaultValue="0"/>

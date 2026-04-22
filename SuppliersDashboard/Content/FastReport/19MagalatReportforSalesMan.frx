@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report ScriptLanguage="CSharp" ReportInfo.Created="02/28/2024 17:40:32" ReportInfo.Modified="05/10/2025 10:31:13" ReportInfo.CreatorVersion="2023.1.8.0">
   <Dictionary>
-    <MsSqlDataConnection Name="Connection1" ConnectionString="rijcmlq7He6DF/vKQIkmGYjCvP9lXDimuSSWMvsIQPco53ycWAb/Oh4dnsgrIm6G2k6Zcw8b4l4e2TkIUjAqy8GpfvVKcSVRgV6+gX8YEnrSlS5faanbtviGEejyHX3/R3y3cVewCNi/5hrX8HlywM0y47qEIH7WwktZvA0ZRc3jlalginpl7DUxZ+L5hsBFV3gsvOih3CSoY15k5meUBAUbHVf86TSjJ8MfVVuYu8eHGsSmwo=">
+    <MsSqlDataConnection Name="Connection1" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
       <TableDataSource Name="Table" Alias="data" DataType="System.Int32" Enabled="true" SelectCommand="select * from [Bill_Details_Report_V] &#13;&#10;where DisSpecialPrice = 1&#13;&#10;and ( Sales_ID = @id or @id=0 )&#13;&#10;and BillDate between cast(concat(@from , ' 00:00:00') as datetime) and cast( concat(@to , ' 23:59:59') as datetime)&#13;&#10;and ( Sales_ID in (select RecordId from tblUSers &#13;&#10;where Distributor_Group_ID in (select Record_Id from Distributor_Group_Tbl where agentId in (&#13;&#10;select recordId from agents_v where Baseroot = @agentId&#13;&#10;) ) ) or @agentId = 0 )">
         <Column Name="BillNo" DataType="System.Int32"/>
         <Column Name="Branch_id" DataType="System.Int32"/>
@@ -73,7 +73,7 @@
         <CommandParameter Name="agentId" DataType="8" Expression="[AgentId]" DefaultValue="0"/>
       </TableDataSource>
     </MsSqlDataConnection>
-	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table1" Alias="HeadName" DataType="System.Int32" Enabled="true" SelectCommand="if(@id=2)&#13;&#10;select N'كل المندوبين' Name&#13;&#10;else&#13;&#10;select top 1 UserName Name from tblUsers where recordId = @id">
         <Column Name="Name" DataType="System.String"/>
         <CommandParameter Name="id" DataType="8" Expression="[BaseId]" DefaultValue="0"/>

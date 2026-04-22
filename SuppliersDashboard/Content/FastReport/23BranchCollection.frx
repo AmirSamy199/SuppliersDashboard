@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report ScriptLanguage="CSharp" TextQuality="Regular" ReportInfo.Created="02/28/2024 17:40:32" ReportInfo.Modified="08/10/2024 14:54:30" ReportInfo.CreatorVersion="2022.3.8.0">
   <Dictionary>
-    <MsSqlDataConnection Name="Connection1" ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+    <MsSqlDataConnection Name="Connection1" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
       <TableDataSource Name="Table" Alias="data" DataType="System.Int32" Enabled="true" SelectCommand="select * from collection_V where  (BranchId=@id or @id = 0)  and Add_date between Concat(@from , ' 00:00:00') and   Concat(@to , ' 23:59:59')  &#13;&#10; and BranchId In(&#13;&#10;select record_Id from branch_tbl where comid in (select Record_ID from com_tbl where CompanyType = @agentId ) )&#13;&#10;order by Add_date &#13;&#10;">
         <Column Name="BillNo" DataType="System.Int32"/>
         <Column Name="CollectionAmount" DataType="System.Decimal"/>
@@ -43,7 +43,7 @@
         <CommandParameter Name="agentId" DataType="22" Expression="[AgentId]" DefaultValue="0"/>
       </TableDataSource>
     </MsSqlDataConnection>
-	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=SCOPOS_Caigo_DB;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True;App=EntityFramework">
+	  <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
 		  <TableDataSource Name="Table1" Alias="SalesName" DataType="System.Int32" Enabled="true" SelectCommand="if(@id=0)&#13;&#10;begin &#13;&#10;select N'كل الفروع ' as UserName&#13;&#10;end &#13;&#10;else &#13;&#10;begin&#13;&#10;Select top 1  BranchName UserName from branch_tbl  where Record_Id = @id&#13;&#10;end">
         <Column Name="UserName" DataType="System.String"/>
         <CommandParameter Name="id" DataType="8" Expression="[BaseId]" DefaultValue="0"/>

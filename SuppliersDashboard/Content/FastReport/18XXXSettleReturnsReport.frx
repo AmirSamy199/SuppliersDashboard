@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report ScriptLanguage="CSharp" ReportInfo.Created="02/28/2024 17:40:32" ReportInfo.Modified="05/10/2025 10:30:20" ReportInfo.CreatorVersion="2023.1.8.0">
   <Dictionary>
-    <MsSqlDataConnection Name="Connection1" ConnectionString="rijcmlq7He6DF/vKQIkmGYjCvP9lXDimuSSWMvsIQPco53ycWAb/Oh4dnsgrIm6G2k6Zcw8b4l4e2TkIUjAqy8GpfvVKcSVRgV6+gX8YEnrSlS5faanbtviGEejyHX3/R3y3cVewCNi/5hrX8HlywM0y47qEIH7WwktZvA0ZRc3jlalginpl7DUxZ+L5hsBFV3gsvOih3CSoY15k5meUBAUbHVf8/i/Dymd/0d//fx81hD2QZg=">
+    <MsSqlDataConnection Name="Connection1" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
       <TableDataSource Name="Table" Alias="data" DataType="System.Int32" Enabled="true" SelectCommand="&#13;&#10;&#13;&#10;&#13;&#10;select * from SettledReturnsReport_V &#13;&#10;where&#13;&#10;Date between CONCAT(@from , ' 00:00:00' ) and  CONCAT(@to , ' 23:59:59' )  &#13;&#10;and (UserId = @id   or @id =0 ) &#13;&#10;order by Date&#13;&#10;">
         <Column Name="UserId" DataType="System.Int32"/>
         <Column Name="UserName" DataType="System.String"/>
@@ -22,7 +22,7 @@
         <CommandParameter Name="to" DataType="22" Expression="[DateTo]"/>
       </TableDataSource>
     </MsSqlDataConnection>
-    <MsSqlDataConnection Name="Connection" ConnectionString="rijcmlq7He6DF/vKQIkmGYjCvP9lXDimuSSWMvsIQPco53ycWAb/Oh4dnsgrIm6G2k6Zcw8b4l4e2TkIUjAqy8GpfvVKcSVRgV6+gX8YEnrSlS5faanbtviGEejyHX3/R3y3cVewCNi/5hrX8HlywM0y47qEIH7WwktZvA0ZRc3jlalginpl7DUxZ+L5hsBFV3gsvOih3CSoY15k5meUBAUbHVf8wCbJ2HUUmtrQV/n6NRB4pU=">
+    <MsSqlDataConnection Name="Connection" ConnectionString="data source=108.181.168.89,1497;initial catalog=Demo_SupplierChain;user id=ENKIMA;password=T81@1NV#2o2IT02oo2;encrypt=False;MultipleActiveResultSets=True">
       <TableDataSource Name="Table6" Alias="UserName" DataType="System.Int32" Enabled="true" SelectCommand="select &#13;&#10;case when @id = 0 &#13;&#10;then N'كل المستخدمين'&#13;&#10;else (&#13;&#10;select &#13;&#10;username&#13;&#10;from tblusers where recordid = @id)end as  username &#13;&#10;">
         <Column Name="username" DataType="System.String"/>
         <CommandParameter Name="id" DataType="8" Expression="[BaseId]" DefaultValue="0"/>
